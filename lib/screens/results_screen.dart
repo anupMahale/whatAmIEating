@@ -11,7 +11,7 @@ class ResultsScreen extends StatelessWidget {
     final foodName = data['food_name'] ?? 'Unknown Food';
     final calories = data['calories']?.toString() ?? 'N/A';
     final score = data['score']?.toString() ?? '?';
-    final summary = data['summary'] ?? '';
+    final String summary = data['summary']?.toString() ?? '';
     final ingredients = List<String>.from(data['ingredients'] ?? []);
     final macros = data['macros'] as Map<String, dynamic>? ?? {};
 
