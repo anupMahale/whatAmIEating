@@ -36,12 +36,21 @@ class ResultsScreen extends StatelessWidget {
                     foodName,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: Theme.of(context)
-                          .colorScheme
-                          .primary, // Using primary color for contrast on white glass
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                     textAlign: TextAlign.center,
                   ),
+                  if (data['category'] != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      data['category'].toString(),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontStyle: FontStyle.italic,
+                        color: Colors.black54,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Text(
                     '$calories Calories',
@@ -86,7 +95,6 @@ class ResultsScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Macros
-            // Macros (Dynamic)
             GlassContainer(
               child: Column(
                 children: [
@@ -120,7 +128,28 @@ class ResultsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(summary, style: const TextStyle(color: Colors.white)),
+            ...summary
+                .split('. ')
+                .where((s) => s.isNotEmpty)
+                .map(
+                  (sentence) => Padding(
+                    padding: const EdgeInsets.only(bottom: 4.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('• ', style: TextStyle(color: Colors.white)),
+                        Expanded(
+                          child: Text(
+                            sentence.trim().endsWith('.')
+                                ? sentence.trim()
+                                : '${sentence.trim()}.',
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
             const SizedBox(height: 16),
 
             // Ingredients
